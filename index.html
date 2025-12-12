@@ -1,0 +1,313 @@
+powershell -command "Compress-Archive -Path 'index.html', 'styles.css', 'app.js', 'ai-engine.js', 'market-data.js',
+'chart-renderer.js' -DestinationPath 'MBM_Infinite_Intelligence_v4_History.zip' -Force"powershell -command
+"Compress-Archive -Path 'index.html', 'styles.css', 'app.js', 'ai-engine.js', 'market-data.js', 'chart-renderer.js'
+-DestinationPath 'MBM_Infinite_Intelligence_v4_History.zip' -Force"
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBM - AI Market Intelligence</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="MBM: Next-generation AI market intelligence with infinite-spectrum analysis and real-time sentiment tracking.">
+  <meta name="keywords" content="MBM, AI trading, rainbow logic, market intelligence, crypto analysis">
+  <meta name="author" content="MBM AI">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MBM - AI Market Intelligence">
+  <meta property="og:description" content="Infinite-spectrum market analysis system">
+  <meta property="og:type" content="website">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="background"></div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">MBM</div>
+        <div class="logo-text">
+          <h1>MBM</h1>
+          <p>Infinite Intelligence</p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <select id="symbol-selector" class="symbol-selector">
+          <option value="BTCUSD">₿ Bitcoin (BTCUSD)</option>
+          <option value="XAUUSD">🏆 Gold (XAUUSD)</option>
+        </select>
+
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="status-text">CONNECTING...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Chart -->
+    <div class="card main-chart-card" style="margin-bottom: var(--spacing-lg);">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Live Price Action</h2>
+          <p class="card-subtitle">Real-time Data Visualization</p>
+        </div>
+        <div class="live-badge">LIVE</div>
+      </div>
+      <div class="chart-container" style="position: relative; height: 300px; width: 100%;">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid">
+      <!-- Market State Card -->
+      <div class="card market-state">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Market State</h2>
+            <p class="card-subtitle">Real-time analysis</p>
+          </div>
+        </div>
+
+        <div class="state-indicator">
+          <div class="state-item">
+            <span class="state-label">Trend</span>
+            <span class="state-value" id="trend-value">RANGING</span>
+          </div>
+
+          <div class="state-item">
+            <span class="state-label">Momentum</span>
+            <span class="state-value" id="momentum-value">50.0</span>
+          </div>
+
+          <div class="state-item">
+            <span class="state-label">Volatility</span>
+            <span class="state-value" id="volatility-value">NORMAL</span>
+          </div>
+
+          <div class="state-item">
+            <span class="state-label">Liquidity</span>
+            <span class="state-value" id="liquidity-value">NORMAL</span>
+          </div>
+
+          <div class="state-item">
+            <span class="state-label">Confidence</span>
+            <span class="state-value" id="confidence-value">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pattern Recognition Card -->
+      <div class="card pattern-recognition">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pattern Recognition</h2>
+            <p class="card-subtitle">AI-detected patterns</p>
+          </div>
+        </div>
+
+        <div class="pattern-list" id="pattern-list">
+          <!-- Patterns will be injected here -->
+        </div>
+      </div>
+
+      <!-- NEW: AI Sentiment Card -->
+      <div class="card sentiment-analysis">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🧠 AI Sentiment</h2>
+            <p class="card-subtitle">News & Social Analysis</p>
+          </div>
+        </div>
+        <div class="sentiment-body">
+          <div class="sentiment-score-box">
+            <span class="sentiment-label">Market Mood</span>
+            <span class="sentiment-value" id="sentiment-value">NEUTRAL</span>
+          </div>
+          <div class="sentiment-news" id="sentiment-news">
+            <p>Waiting for AI analysis...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Calculator Card -->
+      <div class="card risk-calculator">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Risk Management</h2>
+            <p class="card-subtitle">Position calculator</p>
+          </div>
+        </div>
+
+        <div class="risk-metrics">
+          <div class="risk-metric">
+            <div class="risk-metric-value" id="position-size">0.00</div>
+            <div class="risk-metric-label">Position Size</div>
+          </div>
+
+          <div class="risk-metric">
+            <div class="risk-metric-value" id="stop-loss">0.00000</div>
+            <div class="risk-metric-label">Stop Loss</div>
+          </div>
+
+          <div class="risk-metric">
+            <div class="risk-metric-value" id="take-profit">0.00000</div>
+            <div class="risk-metric-label">Take Profit</div>
+          </div>
+
+          <div class="risk-metric">
+            <div class="risk-metric-value" id="risk-reward">1.50</div>
+            <div class="risk-metric-label">Risk/Reward</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Consensus Panel -->
+      <div class="card agent-consensus">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🤖 Agent Consensus</h2>
+            <p class="card-subtitle">Multi-Agent Voting System</p>
+          </div>
+        </div>
+        <div class="agent-grid">
+          <div class="agent-card">
+            <div class="agent-icon">🏹</div>
+            <div class="agent-name">TrendHunter</div>
+            <div class="agent-status" id="agent-trend">Active</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">⚡</div>
+            <div class="agent-name">MomentumBot</div>
+            <div class="agent-status" id="agent-momentum">Active</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">🛡️</div>
+            <div class="agent-name">RiskGuardian</div>
+            <div class="agent-status" id="agent-risk">Active</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">💧</div>
+            <div class="agent-name">VolumeViper</div>
+            <div class="agent-status" id="agent-volume">Active</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">🔮</div>
+            <div class="agent-name">SentimentSeer</div>
+            <div class="agent-status" id="agent-sentiment">Active</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">🐋</div>
+            <div class="agent-name">WhaleWatcher</div>
+            <div class="agent-status" id="agent-whale">Active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signal Panel -->
+      <div class="card signal-panel">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Final Signal</h2>
+            <p class="card-subtitle">Consensus Result</p>
+          </div>
+        </div>
+
+        <div class="signal-display" id="signal-display">
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;">
+            Waiting for high-confidence setup...
+          </div>
+        </div>
+      </div>
+
+      <!-- Trade History Panel -->
+      <div class="card trade-history" style="grid-column: span 12;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Trade History</h2>
+            <p class="card-subtitle">Archived Signals</p>
+          </div>
+          <button id="clear-history" class="btn btn-secondary"
+            style="padding: 0.25rem 0.75rem; font-size: 0.75rem;">Clear</button>
+        </div>
+        <div class="table-container">
+          <table class="history-table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="text-align: left; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                <th style="padding: 1rem;">Time</th>
+                <th style="padding: 1rem;">Type</th>
+                <th style="padding: 1rem;">Entry</th>
+                <th style="padding: 1rem;">Confidence</th>
+                <th style="padding: 1rem;">Result</th>
+              </tr>
+            </thead>
+            <tbody id="trade-history-body">
+              <!-- History injected here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session Tracker -->
+    <div class="card session-tracker">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Session Tracker</h2>
+          <p class="card-subtitle">Global market hours</p>
+        </div>
+      </div>
+
+      <div class="session-list">
+        <div class="session-item" id="session-asia">
+          <span class="session-name">🌏 Asia</span>
+          <span class="session-status">CLOSED</span>
+        </div>
+
+        <div class="session-item" id="session-london">
+          <span class="session-name">🇬🇧 London</span>
+          <span class="session-status">CLOSED</span>
+        </div>
+
+        <div class="session-item" id="session-ny">
+          <span class="session-name">🇺🇸 New York</span>
+          <span class="session-status">CLOSED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Timeframe Analysis -->
+    <div class="card multi-timeframe">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Multi-Timeframe Analysis</h2>
+          <p class="card-subtitle">Trend alignment across all timeframes</p>
+        </div>
+      </div>
+
+      <div class="timeframe-grid" id="timeframe-grid">
+        <!-- Timeframe cards will be injected here -->
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="api-connector.js"></script>
+  <script src="market-data.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="chart-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
